@@ -1,6 +1,6 @@
 # Privacy Policy — GAIA Lens
 
-**Last updated:** April 26, 2026
+**Last updated:** May 5, 2026
 
 **Contact:** contact@smarthelio.com · **Publisher:** SmartHelio
 
@@ -8,7 +8,7 @@ This policy describes how the **GAIA Lens** Chrome extension (“the Extension�
 
 ## What the Extension does
 
-GAIA Lens adds an on-page chat that sends **context from the tab you are on**, plus **your questions**, to an **HTTP(S) endpoint that you configure** in the Extension’s options (your own or your organization’s AI/backend server). The Extension does not send this content to the developer’s servers unless you point the Extension at those servers yourself.
+GAIA Lens adds an on-page chat that sends **context from the tab you are on**, plus **your questions**, to SmartHelio’s default HTTPS backend at `https://gaia-agent.smarthelio.earth/llm-chat` or to another HTTPS endpoint that you configure in the Extension’s options. Local development may use localhost.
 
 ## Information that may be processed
 
@@ -29,18 +29,18 @@ The Extension uses **Chrome’s local storage** to save:
 - Your configured **backend URL** and optional **API key** (or similar header value you provide).
 - **UI preferences** (for example chat panel size).
 
-This data stays on your device unless you use sync features of the browser that replicate extension storage (if applicable). You can clear Extension data via Chrome’s extension settings.
+This data stays on your device in Chrome extension local storage. You can clear Extension data via Chrome’s extension settings.
 
 ## Permissions (why they are needed)
 
 - **`storage`:** save your backend URL, optional key, and UI settings.
-- **`tabs` / `activeTab`:** know which tab to capture and send tab URL where needed.
-- **`scripting`:** inject the user interface and capture helpers into pages you use.
-- **Broad host access (`<all_urls>`):** lets the Extension run on the dashboards and sites where you choose to use it. The Extension only acts when you use its features; it does not silently upload all browsing activity.
+- **`activeTab`:** access the current page only after you invoke GAIA Lens by clicking the extension or using its shortcut.
+- **`scripting`:** inject the user interface and capture helpers into the current page after you invoke the Extension.
+- **Backend host access:** allow requests to SmartHelio’s default backend. Optional host access is requested only if you configure a different backend endpoint.
 
 ## Your choices and responsibilities
 
-- You choose **which backend URL** to use. You should use HTTPS and a provider you trust when handling operational or personal data.
+- You choose **which backend URL** to use. Use HTTPS and a provider you trust when handling operational or personal data.
 - If you are using GAIA Lens as part of work, follow your employer’s data-handling and AI-use policies.
 
 ## Children’s privacy
